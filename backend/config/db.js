@@ -18,6 +18,7 @@ const connectDB = async () => {
     try {
         await mongoose.connect(process.env.MONGO_URI);
         console.log('MongoDB Connected...');
+        return false; // Not in-memory
     } catch (err) {
         console.error('Failed to connect to MongoDB:', err.message);
         // Only use memory server in development if absolutely necessary, but never in production
@@ -28,6 +29,7 @@ const connectDB = async () => {
                 const uri = mongoServer.getUri();
                 await mongoose.connect(uri);
                 console.log(`Connected to in-memory MongoDB at ${uri}`);
+                return true; // Is in-memory
             } catch (memErr) {
                 console.error('Failed to start in-memory MongoDB:', memErr.message);
                 process.exit(1);

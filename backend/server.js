@@ -21,9 +21,9 @@ app.use('/uploads', express.static('uploads'));
 const connectDB = require('./config/db');
 const seedDB = require('./seed');
 
-connectDB().then(() => {
-    // Only seed in development to avoid race conditions/timeouts in production serverless
-    if (process.env.NODE_ENV !== 'production') {
+connectDB().then((isMemoryDB) => {
+    // Only seed if explicitly requested in environment OR if we are using the in-memory fallback database
+    if (process.env.SEED_DB === 'true' || isMemoryDB) {
         seedDB();
     }
 });
